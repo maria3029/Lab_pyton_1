@@ -1,0 +1,19 @@
+import sys
+import math
+
+#Обчислити висоту трикутника площею S, якщо його основа більша за висоту на величину a. Результат округлити до сотих
+
+print("Введіть координати чотирьох точок (x1 y1 x2 y2 x3 y3):")
+try:
+    x1, y1, x2, y2, x3, y3 = map(float, input().split())
+    S = 0.5 * abs(x1*(y2 - y3) + x2*(y3 - y1) + x3*(y1 - y2))
+    base = math.hypot(x2 - x1, y2 - y1)
+    height = (2 * S) / base
+    a = base - height
+    print(f"Площа трикутника: {S:.2f}")
+    print(f"Довжина основи: {base:.2f}")
+    print(f"Висота трикутника: {height:.2f}")
+    print(f"Величина a: {a:.2f}")
+except ValueError:
+    print("Будь ласка, введіть правильні числові значення для координат.")
+    sys.exit(1)
